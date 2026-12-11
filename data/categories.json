@@ -1,0 +1,22 @@
+{
+ "Algebra": "الجبر",
+ "Algorithms": "الخوارزميات",
+ "Analysis and topology": "التحليل والطوبولوجيا",
+ "Category theory": "نظرية الفئات",
+ "Combinatorics and probability": "التوافقيات والاحتمالات",
+ "Computability and complexity": "قابلية الحساب والتعقيد",
+ "Data structures": "بنى البيانات",
+ "Databases": "قواعد البيانات",
+ "FP": "البرمجة الدالية",
+ "FP / category": "البرمجة الدالية / الفئات",
+ "Graph theory": "نظرية المخططات",
+ "Lean 4": "Lean 4",
+ "Linear algebra": "الجبر الخطي",
+ "Logic": "المنطق",
+ "Math": "الرياضيات",
+ "Number theory": "نظرية الأعداد",
+ "Programming languages": "لغات البرمجة",
+ "Proof": "البرهان",
+ "Set theory": "نظرية المجموعات",
+ "Type theory": "نظرية الأنماط"
+}

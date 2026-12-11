@@ -1,0 +1,7 @@
+/* additions for the public site; style.css is copied from the app */
+footer { text-align:center; color:var(--muted); font-size:.85rem; padding:1rem; }
+.pager[hidden] { display:none; }
+.pager button:disabled { opacity:.4; cursor:default; }
+.options .option { cursor:default; }
+.downloads { display:flex; flex-wrap:wrap; gap:.6rem; }
+main { overflow-x:auto; }

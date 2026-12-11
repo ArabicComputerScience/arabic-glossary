@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}المكتبة{% endblock %}
+{% block content %}
+<h1>المكتبة</h1>
+<table class="list">
+  <thead><tr><th>الرمز</th><th>العنوان</th><th>الناشر / المؤلفون</th><th>السنة</th><th>الحقل</th><th>مرات الاستشهاد</th></tr></thead>
+  <tbody>
+  {% for b in books|sort(attribute="code") %}
+  <tr>
+    <td><a href="book/{{ b.id }}.html"><b>{{ b.code }}</b></a></td>
+    <td dir="auto">{{ b.title }}</td>
+    <td class="small" dir="auto">{{ b.publisher or "" }}</td>
+    <td>{{ b.year or "" }}</td>
+    <td class="small" dir="auto">{{ b.field or "" }}</td>
+    <td>{{ used.get(b.id, [])|length }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

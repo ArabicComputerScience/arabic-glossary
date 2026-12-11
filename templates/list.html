@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% set titles = {"all": "المصطلحات", "red": "القائمة الحمراء", "green": "القائمة الخضراء"} %}
+{% block title %}{{ titles[view] }}{% endblock %}
+{% block content %}
+{% if view == "red" %}
+<h1 class="red-title">القائمة الحمراء — للترجمة <span class="badge">{{ counts.red }}</span></h1>
+<p class="muted">مصطلحات لم يتم التحقق من ترجمتها بعد.</p>
+{% elif view == "green" %}
+<h1 class="green-title">القائمة الخضراء — المحقّقة <span class="badge green">{{ counts.green }}</span></h1>
+<p class="muted">مصطلحات راجعها صاحب القاموس واعتمد ترجمتها.</p>
+{% else %}
+<div class="stats">
+  <span><b>{{ counts.total }}</b> مصطلح</span>
+  <span><b>{{ counts.confirmed }}</b> له خيار موثّق من كتاب</span>
+  <span><b>{{ counts.green }}</b> معتمد</span>
+</div>
+{% endif %}
+<div class="filters">
+  <input type="search" id="q" placeholder="ابحث بالإنجليزية أو العربية أو المعنى…" aria-label="بحث" autofocus>
+  <select id="category" aria-label="المجال"><option value="">كل المجالات</option>
+    {% for c in cats %}<option value="{{ c }}">{{ c|cat_ar }}</option>{% endfor %}</select>
+  {% if view == "all" %}
+  <select id="status" aria-label="الحالة">
+    {% for v, l in [("", "الكل"), ("red", "القائمة الحمراء (للترجمة)"), ("not_chosen", "لم يُعتمد بعد"), ("chosen", "معتمد"), ("confirmed", "له خيار موثّق"), ("unconfirmed", "بلا خيار موثّق")] %}
+    <option value="{{ v }}">{{ l }}</option>{% endfor %}
+  </select>
+  {% endif %}
+</div>
+<noscript><p class="alert">البحث وعرض القائمة يحتاجان إلى JavaScript. يمكنك <a href="export.html">تحميل القاموس</a>.</p></noscript>
+<p class="muted" id="total"></p>
+<table class="list {{ 'red-list' if view == 'red' }}{{ 'green-list' if view == 'green' }}" id="terms" data-view="{{ view }}">
+  <thead><tr><th>المصطلح الإنجليزي</th><th>المجال</th>
+    {% if view != "green" %}<th class="ar">الخيارات</th>{% endif %}
+    {% if view != "red" %}<th class="ar">المعتمد</th><th>{{ "المراجع والاقتباسات" if view == "green" else "سبب الاختيار" }}</th>{% endif %}
+    {% if view == "green" %}<th>تاريخ الاعتماد</th>{% endif %}</tr></thead>
+  <tbody></tbody>
+</table>
+<div class="pager" id="pager"><button id="prev">→ السابق</button><span id="page"></span><button id="next">التالي ←</button></div>
+{% endblock %}
+{% block scripts %}<script src="assets/terms.js"></script><script src="assets/site.js"></script>{% endblock %}

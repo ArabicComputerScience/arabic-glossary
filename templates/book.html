@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ book.code }}{% endblock %}
+{% block content %}
+<p><a href="{{ root }}library.html">→ المكتبة</a></p>
+<h1><bdi>{{ book.code }}</bdi> — <bdi>{{ book.title }}</bdi></h1>
+<p class="muted"><bdi>{{ book.publisher or "" }}</bdi> {{ book.year or "" }}{% if url %} · <a href="{{ url }}" target="_blank" rel="noopener">رابط الكتاب</a>{% endif %}</p>
+<h2>عدد الترجمات المستشهدة به: {{ cites|length }}</h2>
+<table class="list">
+  <thead><tr><th>المصطلح الإنجليزي</th><th class="ar">الترجمة العربية</th><th>الصفحة</th><th>الاقتباس</th></tr></thead>
+  <tbody>{% for r in cites %}<tr><td><a href="{{ root }}term/{{ r.term_id }}.html"><bdi>{{ r.english }}</bdi></a></td><td class="ar">{{ r.arabic }}</td><td>{{ r.page or "" }}</td><td dir="auto" class="small">{{ r.quote or "" }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

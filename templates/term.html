@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ term.english }}{% endblock %}
+{% block content %}
+<p><a href="{{ root }}index.html">→ كل المصطلحات</a></p>
+<div class="status {{ 'verified' if choice else 'unverified' }}">
+  <h1><bdi>{{ term.english }}</bdi> <span class="muted small">{{ term.category|cat_ar }}</span></h1>
+  {% if choice %}
+  <p class="state">✔ تم التحقق من هذا المصطلح — الترجمة المعتمدة:
+    <b class="ar">{% for t in trs if t.id == choice.translation_id %}{{ t.arabic }}{% endfor %}</b></p>
+  {% if choice.reason %}<p dir="auto">{{ choice.reason }}</p>{% endif %}
+  {% else %}
+  <p class="state">✘ لم يتم التحقق من هذا المصطلح بعد.</p>
+  {% if flagged %}<p class="small">هو في القائمة الحمراء.</p>{% endif %}
+  {% endif %}
+</div>
+<p class="muted" dir="auto">{{ term.meaning or "" }}</p>
+<section class="card">
+  <h2>الترجمات والمراجع</h2>
+  <table class="list">
+    <thead><tr><th class="ar">الترجمة العربية</th><th>المراجع</th></tr></thead>
+    <tbody>
+    {% for t in trs %}
+    <tr {% if choice and choice.translation_id == t.id %}class="green-row"{% endif %}>
+      <td class="ar big">{{ t.arabic }}{% if choice and choice.translation_id == t.id %} ✔{% endif %}</td>
+      <td>{% for r in refs.get(t.id, []) %}
+        <span class="tag" title="{{ r.title }}">{% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.code }}{% if r.page %} ص {{ r.page }}{% endif %}</a>{% else %}{{ r.code }}{% if r.page %} ص {{ r.page }}{% endif %}{% endif %}</span>
+        {% else %}<span class="tag p">مقترح — بلا مصدر</span>{% endfor %}
+        {% for r in refs.get(t.id, []) if r.quote %}<blockquote dir="auto">{{ r.quote }} <span class="muted small">— <a href="{{ root }}book/{{ r.book_id }}.html">{{ r.code }}</a>{% if r.page %} ص {{ r.page }}{% endif %}</span></blockquote>{% endfor %}</td>
+    </tr>
+    {% else %}<tr><td colspan="2" class="muted">لا ترجمات بعد.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

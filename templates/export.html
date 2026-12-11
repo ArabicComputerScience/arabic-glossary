@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}تحميل القاموس{% endblock %}
+{% block content %}
+<h1>تحميل القاموس</h1>
+<p class="muted">مرتّب أبجديًا. المصطلحات غير المحقّقة مميّزة داخل الملفات.</p>
+{% for d in downloads %}
+<section class="card">
+  <h2>{{ d.title }} <span class="muted small">({{ d.count }} مدخل)</span></h2>
+  <div class="downloads">
+    {% for file, label, save in d.files %}<a class="button" href="download/{{ file }}" {% if save %}download{% endif %}>{{ label }}</a>{% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}
