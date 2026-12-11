@@ -13,7 +13,7 @@ ArabicLean/
 
 ## First time
 
-1. Create an empty **public** repository on GitHub, for example `elhadiq/arabic-glossary`.
+1. Create an empty **public** repository on GitHub, for example `ArabicComputerScience/arabic-glossary`.
 2. In that repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Put the workflow file `pages.yml` (sent separately) in `.github\workflows\` inside this folder.
    Without it nothing is published.
@@ -24,7 +24,7 @@ docker run --rm -v "%cd%\..:/w" -w /w/glossary-site python:3.12-slim python -B s
 git init -b main
 git add -A
 git commit -m "First version"
-git remote add origin https://github.com/elhadiq/arabic-glossary.git
+git remote add origin https://github.com/ArabicComputerScience/arabic-glossary.git
 git push -u origin main
 ```
 
